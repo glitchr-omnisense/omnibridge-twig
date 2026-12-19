@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1]
+
+- `datetime`'s default pattern says the calendar year, `yyyy-MM-dd HH:mm:ss`: ICU's `YYYY` is the year of the ISO
+  week, a year off in the last days of December and the first days of January (the 29th of December 2025 printed
+  "2026").
+
 ## [2.0.0]
 
 Every package of the ensemble takes its next major version. What this package is: the Twig side of omnibridge - `TwigViews`, the

@@ -168,7 +168,8 @@ final class HelperExtension extends AbstractExtension
 
     /**
      * A date in the page's language by an ICU pattern, lower case, as omnibase
-     * gives it ("MMMM YYYY": "mars 2022", |title after it for "Mars 2022").
+     * gives it ("MMMM yyyy": "mars 2022", |title after it for "Mars 2022";
+     * "yyyy" is the calendar year, ICU's "YYYY" the year of the ISO week).
      * A string in ISO 8601 (a screen's moment, omnibase's
      * Base\Screen\Shape::moment(): 2026-04-10T18:05:00+00:00) is that moment,
      * printed as the DateTime it came from was in the extension's time zone -
@@ -176,7 +177,7 @@ final class HelperExtension extends AbstractExtension
      * not read as a date, only lowered ("Présent", "Now"); none is the
      * pattern itself.
      */
-    public function datetime(mixed $date, string $pattern = 'YYYY-MM-dd HH:mm:ss', ?string $locale = null): string
+    public function datetime(mixed $date, string $pattern = 'yyyy-MM-dd HH:mm:ss', ?string $locale = null): string
     {
         if (null === $date || '' === $date || false === $date || 0 === $date) {
             return $pattern;

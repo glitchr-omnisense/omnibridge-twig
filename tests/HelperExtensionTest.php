@@ -52,13 +52,23 @@ final class HelperExtensionTest extends TestCase
     {
         $date = new \DateTimeImmutable('2022-03-10 05:02:00', new \DateTimeZone('UTC'));
 
-        self::assertSame('Mars 2022', $this->render('{{ date|datetime("MMMM YYYY")|title }}', ['date' => $date]));
-        self::assertSame('mars 2022', $this->render('{{ date|datetime("MMMM YYYY") }}', ['date' => $date]));
-        self::assertSame('March 2022', $this->render('{{ date|datetime("MMMM YYYY")|title }}', ['date' => $date], 'en'));
-        self::assertSame('10 mars 2022 05:02', $this->render('{{ date|datetime("dd MMMM YYYY HH:mm") }}', ['date' => $date]));
-        self::assertSame('on 10 march 2022', $this->render('on {{ date|datetime("dd MMMM YYYY") }}', ['date' => $date], 'en'), 'lower case, as omnibase gives it');
+        self::assertSame('Mars 2022', $this->render('{{ date|datetime("MMMM yyyy")|title }}', ['date' => $date]));
+        self::assertSame('mars 2022', $this->render('{{ date|datetime("MMMM yyyy") }}', ['date' => $date]));
+        self::assertSame('March 2022', $this->render('{{ date|datetime("MMMM yyyy")|title }}', ['date' => $date], 'en'));
+        self::assertSame('10 mars 2022 05:02', $this->render('{{ date|datetime("dd MMMM yyyy HH:mm") }}', ['date' => $date]));
+        self::assertSame('on 10 march 2022', $this->render('on {{ date|datetime("dd MMMM yyyy") }}', ['date' => $date], 'en'), 'lower case, as omnibase gives it');
         self::assertSame('présent now', $this->render('{{ "Présent"|datetime("MMMM YYYY") }} {{ "Now"|datetime("MMMM YYYY") }}'), 'a string is not read as a date: "now" would be today');
         self::assertSame('MMMM YYYY', $this->render('{{ none|datetime("MMMM YYYY") }}', ['none' => null]), 'none: the pattern, as omnibase answers');
+    }
+
+    /** "yyyy" is the calendar year, ICU's "YYYY" the year of the ISO week: the 29th of December 2025 is in 2026's first week. */
+    public function testTheDefaultPatternSaysTheCalendarYear(): void
+    {
+        $date = new \DateTimeImmutable('2025-12-29 12:00:00', new \DateTimeZone('UTC'));
+
+        self::assertSame('2025-12-29 12:00:00', $this->render('{{ date|datetime }}', ['date' => $date]));
+        self::assertSame('29 décembre 2025', $this->render('{{ date|datetime("dd MMMM yyyy") }}', ['date' => $date]));
+        self::assertSame('29 décembre 2026', $this->render('{{ date|datetime("dd MMMM YYYY") }}', ['date' => $date]), 'what the week\'s year prints');
     }
 
     public function testRecentAndHighlighted(): void
